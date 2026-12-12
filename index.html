@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surface & Wall — Laminates & Wallpaper Studio</title>
+  <meta name="description" content="Architectural wallpapers, high-pressure laminates, and surface finishes. Explore our curated catalog, calculate roll & sheet coverage, and request a studio quote." />
+
+  <!-- Inter fallback closely matching Airbnb Cereal VF proportions -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       PRELOADER: Textless rounded-rectangle card expanding
+       ========================================================= -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-card"></div>
+  </div>
+
+  <!-- =========================================================
+       TOP NAVIGATION (Single-Line Header, 80px height)
+       ========================================================= -->
+  <header class="top-nav" id="topNav">
+    <div class="container top-nav-inner">
+      <a href="#top" class="brand-lockup" aria-label="Surface & Wall Home">
+        <span class="brand-mark-wrap">
+          <img
+            src="assets/brand/brand.png"
+            alt=""
+            class="brand-mark-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg class="brand-mark-svg" viewBox="0 0 40 32" fill="none" aria-hidden="true">
+            <path d="M16 4C11.5817 4 8 7.58172 8 12V22C8 25.3137 10.6863 28 14 28H28L35 19H21" stroke="#6E352C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 28C17.3137 28 20 25.3137 20 22C20 18.6863 17.3137 16 14 16C10.6863 16 8 18.6863 8 22" stroke="#6E352C" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M16 4L24 12" stroke="#6E352C" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M20.5 19.5H33.5L27.5 27H14.5" fill="#D57A86" fill-opacity="0.88"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Surface & Wall</span>
+          <span class="brand-sub">Laminates & Wallpaper</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#catalog" class="nav-link" data-nav-filter="wallpaper">Wallpapers</a>
+        <a href="#catalog" class="nav-link" data-nav-filter="laminate">Laminations</a>
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#visit" class="nav-link">Visit / Contact</a>
+        <button type="button" class="nav-quote-pill" id="navQuoteTrigger" aria-label="View Selected Quote Items">
+          <span>Quote</span>
+          <span class="quote-count-badge" id="navQuoteCount">0</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Hamburger Trigger -->
+      <div class="mobile-nav-actions">
+        <button type="button" class="nav-quote-pill" id="mobileQuoteTrigger" aria-label="View Selected Quote Items">
+          <span>Quote</span>
+          <span class="quote-count-badge" id="mobileQuoteCount">0</span>
+        </button>
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburgerBtn"
+          aria-expanded="false"
+          aria-controls="mobileMenuSheet"
+          aria-label="Open menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Sheet -->
+    <div class="mobile-sheet" id="mobileMenuSheet" hidden>
+      <nav class="mobile-sheet-nav" aria-label="Mobile Navigation">
+        <a href="#catalog" class="mobile-sheet-link" data-nav-filter="wallpaper">Wallpapers</a>
+        <a href="#catalog" class="mobile-sheet-link" data-nav-filter="laminate">Laminations</a>
+        <a href="#calculator" class="mobile-sheet-link">Coverage Calculator</a>
+        <a href="#visit" class="mobile-sheet-link">Visit & Inquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO SECTION: High-impact room visual focus, zero clutter
+         ========================================================= -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-on-scroll" style="--delay: 0ms;">
+          <h1 class="hero-title">Architectural wallpapers & tactile laminates for modern interiors.</h1>
+          <p class="hero-subtitle">
+            Curated non-woven murals, woven textures, matte acrylics, and natural woodgrains—available by the roll or 8×4 ft sheet with sample books at our studio.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Explore Catalog</a>
+            <a href="#calculator" class="btn btn-secondary">Calculate Estimate</a>
+            <a href="#visit" class="btn-tertiary hero-inquiry-link">Quick Studio Inquiry →</a>
+          </div>
+        </div>
+
+        <div class="hero-media reveal-on-scroll" style="--delay: 120ms;">
+          <div class="hero-photo-frame">
+            <img
+              src="assets/brand/living-hero.jpeg"
+              alt="Living room featuring warm plastered mineral wall finish and contemporary seating"
+              class="hero-img"
+              onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback-hero');"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: FILTERABLE CATALOG (Wallpapers & Laminations)
+         ========================================================= -->
+    <section class="section-band section-divider" id="catalog">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <h2 class="section-title">Surface & Wall Catalog</h2>
+            <p class="section-desc">Filter by material category or finish, preview inside sample rooms, and add SKUs to your quote list.</p>
+          </div>
+
+          <!-- Pill Search Bar (Design System signature surface) -->
+          <div class="search-bar-pill" role="search">
+            <label for="catalogSearchInput" class="visually-hidden">Search by pattern, material, or SKU code</label>
+            <input
+              type="search"
+              id="catalogSearchInput"
+              class="search-pill-input"
+              placeholder="Search SKU, woodgrain, marble, floral..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-orb" id="catalogSearchClear" aria-label="Search catalog">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Category Tabs + Sub-category Filter Pills -->
+        <div class="filter-bar reveal-on-scroll" style="--delay: 80ms;">
+          <div class="primary-tabs" role="tablist" aria-label="Material Category">
+            <button type="button" class="category-tab is-active" role="tab" aria-selected="true" data-category="all">
+              All Surfaces
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-category="wallpaper">
+              Wallpapers
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" data-category="laminate">
+              Laminations
+            </button>
+          </div>
+
+          <div class="subfilter-pills" id="subfilterContainer" aria-label="Finish Style Filter">
+            <!-- Populated dynamically based on active primary category -->
+          </div>
+        </div>
+
+        <!-- Catalog Cards Grid -->
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite">
+          <!-- Cards rendered via script.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="catalog-empty" id="catalogEmpty" hidden>
+          <p class="empty-title">No matching surfaces found</p>
+          <p class="empty-sub">Try clearing your search term or switching back to All Surfaces.</p>
+          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: ROLL & SHEET COVERAGE CALCULATOR
+         ========================================================= -->
+    <section class="section-band section-divider" id="calculator">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <h2 class="section-title">Roll & Sheet Coverage Calculator</h2>
+            <p class="section-desc">Compute exact surface area, round up for pattern repeat or cutting wastage, and attach quantities directly to your inquiry.</p>
+          </div>
+        </div>
+
+        <div class="calculator-layout">
+          <!-- Left: Calculator Inputs -->
+          <form class="calc-form-card reveal-on-scroll" style="--delay: 60ms;" id="coverageCalcForm" novalidate>
+            <!-- Preset Selector & Unit Toggle -->
+            <div class="calc-top-controls">
+              <div class="segmented-control" role="group" aria-label="Material Format Preset">
+                <button type="button" class="segment-btn is-active" data-preset="wallpaper">
+                  Wallpaper Roll (57 sq.ft)
+                </button>
+                <button type="button" class="segment-btn" data-preset="laminate">
+                  Laminate Sheet (8×4 ft)
+                </button>
+              </div>
+
+              <div class="segmented-control unit-toggle" role="group" aria-label="Measurement Unit">
+                <button type="button" class="segment-btn is-active" data-unit="ft">Feet (ft)</button>
+                <button type="button" class="segment-btn" data-unit="m">Meters (m)</button>
+              </div>
+            </div>
+
+            <!-- Dimensions Row -->
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="wallWidth" class="field-label">Wall / Surface Width (<span class="unit-label">ft</span>)</label>
+                <input type="number" id="wallWidth" class="text-input" value="12" min="0.5" step="0.1" required />
+              </div>
+              <div class="field-group">
+                <label for="wallHeight" class="field-label">Wall / Surface Height (<span class="unit-label">ft</span>)</label>
+                <input type="number" id="wallHeight" class="text-input" value="10" min="0.5" step="0.1" required />
+              </div>
+            </div>
+
+            <!-- Openings Deduction & Wastage Buffer -->
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="deductionArea" class="field-label">Door / Window Deduction (<span class="area-unit-label">sq.ft</span>)</label>
+                <input type="number" id="deductionArea" class="text-input" value="0" min="0" step="1" />
+              </div>
+
+              <div class="field-group">
+                <label for="wastageBuffer" class="field-label">Pattern Repeat / Wastage Buffer</label>
+                <select id="wastageBuffer" class="text-input select-input">
+                  <option value="0.10" selected>10% — Standard Straight Match</option>
+                  <option value="0.12">12% — Offset / Drop Match</option>
+                  <option value="0.15">15% — Large Mural / Complex Cuts</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Unit Coverage & Unit Price -->
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="unitCoverage" class="field-label" id="unitCoverageLabel">Coverage per Roll (sq.ft)</label>
+                <input type="number" id="unitCoverage" class="text-input" value="57" min="1" step="0.5" />
+              </div>
+              <div class="field-group">
+                <label for="unitPrice" class="field-label" id="unitPriceLabel">Price per Roll (₹)</label>
+                <input type="number" id="unitPrice" class="text-input" value="3200" min="0" step="50" />
+              </div>
+            </div>
+
+            <p class="calc-helper-note" id="calcPresetNote">
+              Standard European roll: 0.53m × 10.05m (~57 sq.ft gross, ~50 sq.ft net usable after trim).
+            </p>
+          </form>
+
+          <!-- Right: Sticky Summary Result Card (Airbnb reservation-card elevation) -->
+          <aside class="calc-summary-card reveal-on-scroll" style="--delay: 140ms;" aria-live="polite">
+            <div class="calc-summary-header">
+              <span class="calc-summary-kicker">Estimated Requirement</span>
+              <div class="calc-big-figure">
+                <span id="calcUnitsNeeded">3</span>
+                <span class="calc-big-unit" id="calcUnitNoun">Rolls</span>
+              </div>
+            </div>
+
+            <div class="calc-breakdown">
+              <div class="calc-line">
+                <span>Net Surface Area</span>
+                <strong id="calcNetArea">120.0 sq.ft</strong>
+              </div>
+              <div class="calc-line">
+                <span>Area + Wastage (<span id="calcWastageLabel">10%</span>)</span>
+                <strong id="calcBufferedArea">132.0 sq.ft</strong>
+              </div>
+              <div class="calc-line">
+                <span>Unit Rate</span>
+                <strong id="calcRateDisplay">₹3,200 / roll</strong>
+              </div>
+              <div class="calc-line calc-line-total">
+                <span>Estimated Material Total</span>
+                <strong id="calcTotalCost">₹9,600</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="attachEstimateBtn">
+              Attach Estimate to Inquiry
+            </button>
+            <p class="calc-attached-feedback" id="calcAttachedFeedback" hidden>
+              ✓ Estimate attached to your inquiry below.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: STOREFRONT TRUST, SHOWCASE & INQUIRY BUILDER
+         ========================================================= -->
+    <section class="section-band section-divider" id="visit">
+      <div class="container">
+        <!-- Completed Work Showcase -->
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <h2 class="section-title">Recent Studio Installations</h2>
+            <p class="section-desc">Executed across residences, boutique offices, and modular kitchens with laser-leveled seams.</p>
+          </div>
+          <div class="trust-rating-pill">
+            <span class="trust-star" aria-hidden="true">★</span>
+            <span class="trust-score">4.9</span>
+            <span class="trust-count">· 180+ Completed Spaces</span>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal-on-scroll" style="--delay: 0ms;">
+            <div class="project-photo">
+              <img
+                src="assets/brand/bedroom-hero.jpeg"
+                alt="Master bedroom headboard wall wrapped in botanical mural wallpaper"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback-card');"
+              />
+            </div>
+            <div class="project-meta">
+              <h3 class="project-title">Botanical Headboard Feature Wall</h3>
+              <p class="project-sub">Non-woven matte mural · Bandra West Residence</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal-on-scroll" style="--delay: 90ms;">
+            <div class="project-photo">
+              <img
+                src="assets/brand/Modern Straight-Line Modular Kitchen with Full Front Cabinets.jpeg"
+                alt="Straight-line modular kitchen finished in warm beige and taupe zero-fingerprint matte laminates"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback-card');"
+              />
+            </div>
+            <div class="project-meta">
+              <h3 class="project-title">Anti-Fingerprint Modular Kitchen</h3>
+              <p class="project-sub">1.0mm Suede Matte & Calacatta Backsplash · Juhu</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal-on-scroll" style="--delay: 180ms;">
+            <div class="project-photo">
+              <img
+                src="assets/brand/living-hero.jpeg"
+                alt="Double-height living room wall with textured mineral stone wallpaper"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('img-fallback-card');"
+              />
+            </div>
+            <div class="project-meta">
+              <h3 class="project-title">Travertine Mineral Living Accent</h3>
+              <p class="project-sub">Heavyweight embossed vinyl · Lower Parel</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Storefront Info & Inquiry Builder 2-Column Split -->
+        <div class="storefront-split">
+          <!-- Left: Showroom Location, Hours, Map Link & QR -->
+          <div class="store-info-card reveal-on-scroll" style="--delay: 40ms;">
+            <h3 class="card-heading">Visit the Experience Studio</h3>
+            <p class="store-intro">
+              Inspect full-sheet laminate binders, feel embossed wallpaper textures under warm & daylight lighting, and pick up complimentary sample swatches.
+            </p>
+
+            <div class="store-details-list">
+              <div class="store-detail-row">
+                <span class="detail-label">Studio Address</span>
+                <p class="detail-value">
+                  Unit 14, Ground Floor, Design Arcade, Link Road, Malad West, Mumbai 400064
+                </p>
+              </div>
+              <div class="store-detail-row">
+                <span class="detail-label">Showroom Hours</span>
+                <p class="detail-value">
+                  Mon – Sat: 10:30 AM – 8:00 PM<br />
+                  Sunday: 11:30 AM – 6:00 PM
+                </p>
+              </div>
+              <div class="store-detail-row">
+                <span class="detail-label">Direct Desk</span>
+                <p class="detail-value">
+                  +91 7208266424 · dhanushstn266@gmail.com
+                </p>
+              </div>
+            </div>
+
+            <div class="map-qr-box">
+              <div class="map-actions">
+                <a
+                  href="https://www.google.com/maps/place/Hindustan+Naka+%7C+M.G+Road+%7C+Kandivali+West/@19.2076188,72.8284351,18z/data=!3m1!4b1!4m6!3m5!1s0x3be7b7bd30e48405:0x898b1dc61c4ddd95!8m2!3d19.2076172!4d72.829257!16s%2Fg%2F11rhdsnvxg?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary"
+                >
+                  Open in Google Maps ↗
+                </a>
+                <span class="map-note">Free valet parking & contractor sample pickup</span>
+              </div>
+
+              <!-- Crisp SVG QR Placeholder for Showroom Directions -->
+              <div class="qr-card" aria-label="Scan QR code for showroom Google Maps pin">
+                <svg class="qr-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect width="64" height="64" rx="6" fill="#FFFFFF"/>
+                  <rect x="6" y="6" width="18" height="18" rx="2" stroke="#6E352C" stroke-width="3"/>
+                  <rect x="11" y="11" width="8" height="8" fill="#6E352C"/>
+                  <rect x="40" y="6" width="18" height="18" rx="2" stroke="#6E352C" stroke-width="3"/>
+                  <rect x="45" y="11" width="8" height="8" fill="#6E352C"/>
+                  <rect x="6" y="40" width="18" height="18" rx="2" stroke="#6E352C" stroke-width="3"/>
+                  <rect x="11" y="45" width="8" height="8" fill="#6E352C"/>
+                  <rect x="29" y="8" width="5" height="5" fill="#6E352C"/>
+                  <rect x="29" y="18" width="5" height="10" fill="#6E352C"/>
+                  <rect x="8" y="29" width="10" height="5" fill="#6E352C"/>
+                  <rect x="23" y="32" width="12" height="5" fill="#D57A86"/>
+                  <rect x="40" y="29" width="6" height="6" fill="#6E352C"/>
+                  <rect x="51" y="29" width="7" height="12" fill="#6E352C"/>
+                  <rect x="29" y="42" width="8" height="5" fill="#6E352C"/>
+                  <rect x="42" y="46" width="6" height="12" fill="#6E352C"/>
+                  <rect x="52" y="51" width="6" height="7" fill="#6E352C"/>
+                </svg>
+                <span class="qr-caption">Scan for Pin</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Quote & Inquiry Builder -->
+          <div class="inquiry-card reveal-on-scroll" style="--delay: 120ms;">
+            <h3 class="card-heading">Build & Send Quote Inquiry</h3>
+            <p class="store-intro">
+              Selected catalog SKUs and your calculator estimate automatically populate below.
+            </p>
+
+            <!-- Selected Items & Estimate Summary Pills -->
+            <div class="inquiry-attachments">
+              <div class="attachment-block">
+                <div class="attachment-header">
+                  <span class="detail-label">Selected Surfaces (<span id="inquirySkuCount">0</span>)</span>
+                  <button type="button" class="btn-tertiary-sm" id="clearSkusBtn" hidden>Clear all</button>
+                </div>
+                <div class="selected-sku-chips" id="selectedSkuChips">
+                  <span class="empty-chip-hint">No catalog items selected yet — click “Select for Quote” on any card above.</span>
+                </div>
+              </div>
+
+              <div class="attachment-block" id="attachedEstimateBlock" hidden>
+                <div class="attachment-header">
+                  <span class="detail-label">Attached Coverage Estimate</span>
+                  <button type="button" class="btn-tertiary-sm" id="removeEstimateBtn">Remove</button>
+                </div>
+                <p class="attached-estimate-text" id="attachedEstimateText"></p>
+              </div>
+            </div>
+
+            <!-- Customer Contact Fields -->
+            <form id="inquiryForm" class="inquiry-form" novalidate>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="clientName" class="field-label">Your Name *</label>
+                  <input type="text" id="clientName" class="text-input" placeholder="e.g. Rohan Mehta" required />
+                </div>
+                <div class="field-group">
+                  <label for="clientPhone" class="field-label">Phone / WhatsApp *</label>
+                  <input type="tel" id="clientPhone" class="text-input" placeholder="e.g. +91 98200 12345" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="clientNotes" class="field-label">Project Notes (Optional)</label>
+                <textarea
+                  id="clientNotes"
+                  class="text-input textarea-input"
+                  rows="3"
+                  placeholder="Mention site location, need for installation team, or sample swatch request..."
+                ></textarea>
+              </div>
+
+              <p class="form-error-msg" id="inquiryError" role="alert" hidden></p>
+
+              <div class="inquiry-submit-row">
+                <button type="button" class="btn btn-primary inquiry-btn" id="sendWhatsappBtn">
+                  Send via WhatsApp
+                </button>
+                <button type="button" class="btn btn-secondary inquiry-btn" id="sendEmailBtn">
+                  Send via Email
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Clean warm custard canvas, hairline border, legal band)
+       ========================================================= -->
+  <footer class="footer-light">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-head">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="#catalog" data-nav-filter="wallpaper">Textured & Woven Wallpapers</a></li>
+            <li><a href="#catalog" data-nav-filter="wallpaper">Botanical & 3D Murals</a></li>
+            <li><a href="#catalog" data-nav-filter="laminate">Zero-Fingerprint Matte Laminates</a></li>
+            <li><a href="#catalog" data-nav-filter="laminate">High-Gloss Acrylic & Marble</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-head">Trade & Services</h4>
+          <ul class="footer-links">
+            <li><a href="#calculator">Roll & Sheet Estimator</a></li>
+            <li><a href="#visit">Architect Sample Binders</a></li>
+            <li><a href="#visit">Site Measurement & Installation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-head">Showroom</h4>
+          <ul class="footer-links">
+            <li><a href="#visit">Hindustan Naka, M.G. Road, Kandivali West, Mumbai</a></li>
+            <li><a href="https://www.google.com/maps/place/Hindustan+Naka+%7C+M.G+Road+%7C+Kandivali+West/@19.2076188,72.8284351,18z/data=!3m1!4b1!4m6!3m5!1s0x3be7b7bd30e48405:0x898b1dc61c4ddd95!8m2!3d19.2076172!4d72.829257!16s%2Fg%2F11rhdsnvxg?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Google Maps Directions</a></li>
+            <li><a href="mailto:dhanushstn266@gmail.com">dhanushstn266@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legal-band">
+        <span>© 2026 Surface & Wall Studio. All rights reserved.</span>
+        <span>GST Registered · Pan-India Dispatch & Mumbai Installation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       VIEW IN ROOM PREVIEW MODAL
+       ========================================================= -->
+  <div class="modal-backdrop" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="roomModalSku">SKU</span>
+          <h3 class="modal-title" id="roomModalTitle">Surface Preview</h3>
+        </div>
+        <button type="button" class="icon-btn-circle" id="closeRoomModalBtn" aria-label="Close room preview">
+          ✕
+        </button>
+      </div>
+
+      <!-- Room Scene Switcher -->
+      <div class="room-mood-tabs" role="tablist" aria-label="Sample Room Scene">
+        <button type="button" class="room-mood-btn is-active" data-room="living">Living Room Wall</button>
+        <button type="button" class="room-mood-btn" data-room="bedroom">Bedroom Headboard</button>
+        <button type="button" class="room-mood-btn" data-room="cabinet">Cabinet / Wardrobe</button>
+      </div>
+
+      <!-- Interactive Room Visualizer Stage -->
+      <div class="room-stage" id="roomStage" data-scene="living">
+        <!-- Surface Pattern Layer -->
+        <div class="room-surface-layer" id="roomSurfaceLayer"></div>
+        <!-- Architectural Room Foreground Silhouette / Lighting Overlay -->
+        <div class="room-scene-overlay" id="roomSceneOverlay">
+          <!-- Living Room Furniture Silhouette -->
+          <svg class="scene-art scene-living" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6E352C" stop-opacity="0.14"/>
+                <stop offset="35%" stop-color="#6E352C" stop-opacity="0.02"/>
+                <stop offset="100%" stop-color="#6E352C" stop-opacity="0.20"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="440" fill="url(#wallShade)"/>
+            <!-- Floor -->
+            <rect x="0" y="365" width="800" height="75" fill="#EDE0CF"/>
+            <line x1="0" y1="365" x2="800" y2="365" stroke="#D5C3AE" stroke-width="2"/>
+            <!-- Minimalist Sofa -->
+            <rect x="175" y="295" width="450" height="58" rx="12" fill="#FAF4EC" stroke="#DECBB8" stroke-width="1.5"/>
+            <rect x="195" y="255" width="200" height="46" rx="10" fill="#F4EBE0" stroke="#DECBB8" stroke-width="1.5"/>
+            <rect x="405" y="255" width="200" height="46" rx="10" fill="#F4EBE0" stroke="#DECBB8" stroke-width="1.5"/>
+            <rect x="160" y="275" width="26" height="78" rx="8" fill="#EFE4D6" stroke="#DECBB8" stroke-width="1.5"/>
+            <rect x="614" y="275" width="26" height="78" rx="8" fill="#EFE4D6" stroke="#DECBB8" stroke-width="1.5"/>
+            <line x1="205" y1="353" x2="205" y2="372" stroke="#6E352C" stroke-width="4" stroke-linecap="round"/>
+            <line x1="595" y1="353" x2="595" y2="372" stroke="#6E352C" stroke-width="4" stroke-linecap="round"/>
+            <!-- Side Table & Lamp -->
+            <rect x="665" y="305" width="54" height="64" rx="4" fill="#6E352C"/>
+            <rect x="689" y="265" width="6" height="40" fill="#6E352C"/>
+            <path d="M670 265 L714 265 L706 232 L678 232 Z" fill="#FFFDF9" stroke="#DECBB8"/>
+          </svg>
+
+          <!-- Bedroom Headboard Silhouette -->
+          <svg class="scene-art scene-bedroom" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <rect width="800" height="440" fill="#6E352C" fill-opacity="0.06"/>
+            <rect x="0" y="372" width="800" height="68" fill="#EDE0CF"/>
+            <!-- Upholstered Bed & Headboard -->
+            <rect x="210" y="220" width="380" height="110" rx="14" fill="#F4EBE0" stroke="#DECBB8" stroke-width="1.5"/>
+            <rect x="235" y="255" width="155" height="48" rx="10" fill="#FFFFFF" stroke="#E5D5C3"/>
+            <rect x="410" y="255" width="155" height="48" rx="10" fill="#FFFFFF" stroke="#E5D5C3"/>
+            <rect x="195" y="298" width="410" height="84" rx="10" fill="#FAF4EC" stroke="#DECBB8" stroke-width="1.5"/>
+            <rect x="195" y="330" width="410" height="52" rx="6" fill="#E6D5C3"/>
+            <!-- Floating Nightstands -->
+            <rect x="115" y="302" width="66" height="32" rx="4" fill="#6E352C"/>
+            <rect x="619" y="302" width="66" height="32" rx="4" fill="#6E352C"/>
+            <!-- Pendant Light -->
+            <line x1="148" y1="0" x2="148" y2="210" stroke="#6E352C" stroke-width="2"/>
+            <rect x="136" y="210" width="24" height="36" rx="12" fill="#FFF8EB" stroke="#E5D8C0"/>
+          </svg>
+
+          <!-- Cabinet / Wardrobe Front Elevation -->
+          <svg class="scene-art scene-cabinet" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Surrounding plaster wall frame -->
+            <rect x="0" y="0" width="800" height="36" fill="#F5E5D1"/>
+            <rect x="0" y="0" width="130" height="440" fill="#F5E5D1"/>
+            <rect x="670" y="0" width="130" height="440" fill="#F5E5D1"/>
+            <rect x="0" y="396" width="800" height="44" fill="#EAD6BE"/>
+            <!-- 4-Door Wardrobe Shutter Lines & Brandy Brown Handles -->
+            <rect x="130" y="36" width="540" height="360" fill="none" stroke="#6E352C" stroke-opacity="0.28" stroke-width="2"/>
+            <line x1="265" y1="36" x2="265" y2="396" stroke="#6E352C" stroke-opacity="0.35" stroke-width="2"/>
+            <line x1="400" y1="36" x2="400" y2="396" stroke="#6E352C" stroke-opacity="0.35" stroke-width="2"/>
+            <line x1="535" y1="36" x2="535" y2="396" stroke="#6E352C" stroke-opacity="0.35" stroke-width="2"/>
+            <!-- Recessed Plinth -->
+            <rect x="130" y="382" width="540" height="14" fill="#6E352C" fill-opacity="0.82"/>
+            <!-- Minimalist Vertical Pulls -->
+            <rect x="252" y="175" width="4" height="68" rx="2" fill="#6E352C"/>
+            <rect x="274" y="175" width="4" height="68" rx="2" fill="#6E352C"/>
+            <rect x="522" y="175" width="4" height="68" rx="2" fill="#6E352C"/>
+            <rect x="544" y="175" width="4" height="68" rx="2" fill="#6E352C"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-meta">
+          <span id="roomModalSpecs" class="modal-specs">Dimensions · Finish</span>
+          <strong id="roomModalPrice" class="modal-price">₹0</strong>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="modalQuoteToggleBtn">Select for Quote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
