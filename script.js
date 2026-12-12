@@ -154,7 +154,8 @@
 
   const STORE_CONFIG = {
     whatsappNumber: '7208266424',
-    emailAddress: 'dhanushstn266@gmail.com'
+    emailAddress: 'dhanushstn266@gmail.com',
+    mapsUrl: 'https://www.google.com/maps/place/Hindustan+Naka+%7C+M.G+Road+%7C+Kandivali+West/@19.2076188,72.8284351,18z/data=!3m1!4b1!4m6!3m5!1s0x3be7b7bd30e48405:0x898b1dc61c4ddd95!8m2!3d19.2076172!4d72.829257!16s%2Fg%2F11rhdsnvxg?entry=ttu'
   };
 
   /* ========================================================================
@@ -206,6 +207,51 @@
   }
 
   /* ========================================================================
+     3B. GOOGLE MAPS QR GENERATOR (Brandy Brown #6E352C crisp SVG)
+     ======================================================================== */
+  function initShowroomQrCode() {
+    const container = document.getElementById('showroomQrCode');
+    if (!container) return;
+
+    const mapLink =
+      document.querySelector('.map-actions a[href*="google.com/maps"]')?.href ||
+      STORE_CONFIG.mapsUrl;
+
+    if (typeof window.qrcode === 'function') {
+      try {
+        const qr = window.qrcode(0, 'M');
+        qr.addData(mapLink);
+        qr.make();
+
+        const count = qr.getModuleCount();
+        const rects = [];
+        for (let row = 0; row < count; row++) {
+          for (let col = 0; col < count; col++) {
+            if (qr.isDark(row, col)) {
+              rects.push(`<rect x="${col}" y="${row}" width="1" height="1" fill="#6E352C"/>`);
+            }
+          }
+        }
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${count} ${count}" shape-rendering="crispEdges" aria-hidden="true">
+            <rect width="${count}" height="${count}" fill="#FFFFFF"/>
+            ${rects.join('')}
+          </svg>
+        `;
+        return;
+      } catch (err) {
+        // Fall through to clean fallback
+      }
+    }
+
+    container.innerHTML = `
+      <a href="${mapLink}" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:700;color:#6E352C;text-align:center;">
+        Open Map
+      </a>
+    `;
+  }
+  /* ========================================================================
      4. SCROLL REVEAL & SMOOTH NAVIGATION ELEVATION
      ======================================================================== */
   function initSmoothMotion() {
@@ -249,41 +295,66 @@
   function initNavigation() {
     const hamburgerBtn = document.getElementById('hamburgerBtn');
     const mobileSheet = document.getElementById('mobileMenuSheet');
+    const mobileBackdrop = document.getElementById('mobileMenuBackdrop');
+
+    const iconBars = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>`;
+    const iconClose = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>`;
+
+    const setMobileMenuOpen = (isOpen) => {
+      if (!mobileSheet || !hamburgerBtn) return;
+      mobileSheet.hidden = !isOpen;
+      if (mobileBackdrop) mobileBackdrop.hidden = !isOpen;
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      hamburgerBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      hamburgerBtn.innerHTML = isOpen ? iconClose : iconBars;
+    };
 
     hamburgerBtn?.addEventListener('click', () => {
-      const isExpanded = hamburgerBtn.getAttribute('aria-expanded') === 'true';
-      hamburgerBtn.setAttribute('aria-expanded', String(!isExpanded));
-      mobileSheet.hidden = isExpanded;
+      const currentlyOpen = hamburgerBtn.getAttribute('aria-expanded') === 'true';
+      setMobileMenuOpen(!currentlyOpen);
+    });
+
+    mobileBackdrop?.addEventListener('click', () => setMobileMenuOpen(false));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
     });
 
     // Category shortcut links in header/footer
     document.querySelectorAll('[data-nav-filter]').forEach((link) => {
       link.addEventListener('click', () => {
         const cat = link.getAttribute('data-nav-filter');
-        if (cat) {
-          setCategory(cat);
-        }
-        if (mobileSheet && !mobileSheet.hidden) {
-          mobileSheet.hidden = true;
-          hamburgerBtn?.setAttribute('aria-expanded', 'false');
-        }
+        if (cat) setCategory(cat);
+        setMobileMenuOpen(false);
       });
     });
 
-    // Close mobile sheet on standard anchor click
     mobileSheet?.querySelectorAll('a').forEach((anchor) => {
-      anchor.addEventListener('click', () => {
-        mobileSheet.hidden = true;
-        hamburgerBtn?.setAttribute('aria-expanded', 'false');
-      });
+      anchor.addEventListener('click', () => setMobileMenuOpen(false));
     });
 
-    // Quote badge buttons jump to Inquiry Builder
-    const scrollToInquiry = () => {
+    // Navbar search icon jumps straight to catalog search bar & focuses input
+    document.getElementById('navSearchTrigger')?.addEventListener('click', () => {
+      setMobileMenuOpen(false);
+      const searchInput = document.getElementById('catalogSearchInput');
+      document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => searchInput?.focus({ preventScroll: true }), 350);
+    });
+
+    // Quote pill jumps to Inquiry Builder
+    document.getElementById('navQuoteTrigger')?.addEventListener('click', () => {
+      setMobileMenuOpen(false);
       document.getElementById('visit')?.scrollIntoView({ behavior: 'smooth' });
-    };
-    document.getElementById('navQuoteTrigger')?.addEventListener('click', scrollToInquiry);
-    document.getElementById('mobileQuoteTrigger')?.addEventListener('click', scrollToInquiry);
+    });
   }
 
   /* ========================================================================
@@ -357,12 +428,14 @@
     });
   }
 
-  function renderCatalog() {
+  function renderCatalog(isFiltering = false) {
     const grid = document.getElementById('catalogGrid');
     const emptyState = document.getElementById('catalogEmpty');
     if (!grid || !emptyState) return;
 
+    grid.classList.toggle('is-filtering', isFiltering);
     const items = getFilteredItems();
+    // ...rest of renderCatalog remains unchanged
 
     if (items.length === 0) {
       grid.innerHTML = '';
@@ -860,6 +933,7 @@
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
     initPreloader();
+    initShowroomQrCode();
     initSmoothMotion();
     initNavigation();
     initCatalogControls();
