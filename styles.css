@@ -1548,6 +1548,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--space-base);
 }
 
@@ -1556,6 +1557,8 @@ a {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-sm);
+  flex: 1 1 180px;
+  min-width: 0;
 }
 
 .map-note {
@@ -1574,6 +1577,10 @@ a {
   border-radius: var(--radius-md);
   background-color: var(--color-surface-card);
   box-shadow: var(--shadow-float);
+}
+
+.time-slot {
+  white-space: nowrap;
 }
 
 .qr-render-box {
@@ -1684,20 +1691,34 @@ a {
 
 .inquiry-submit-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
 }
 
 @media (max-width: 520px) {
+  .map-qr-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .map-actions {
     width: 100%;
-    align-items: center;
+    align-items: stretch;
+    flex-basis: auto;
   }
-  .map-actions .btn {
+
+  .map-actions .btn,
+  .map-note {
     width: 100%;
+    text-align: center;
   }
+
   .qr-card {
     align-self: center;
+  }
+
+  .inquiry-submit-row {
+    grid-template-columns: 1fr;
   }
 }
 
