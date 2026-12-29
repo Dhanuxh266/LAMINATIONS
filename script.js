@@ -11,140 +11,145 @@
   /* ========================================================================
      1. CATALOG DATA (Mapped to verified assets/ paths + graceful fallbacks)
      ======================================================================== */
-  const CATALOG_ITEMS = [
-    {
-      sku: 'WP-104',
-      name: 'Kyoto Reed Embossed Weave',
-      category: 'wallpaper',
-      style: 'Textured',
-      dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
-      price: 3450,
-      unitLabel: 'roll',
-      image: 'assets/wallpaper/download (8).jpeg',
-      fallbackTone: '#E8D4BC'
-    },
-    {
-      sku: 'WP-218',
-      name: 'Olive Grove Botanical Mural',
-      category: 'wallpaper',
-      style: 'Floral',
-      dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
-      price: 4200,
-      unitLabel: 'roll',
-      image: 'assets/wallpaper/download (11).jpeg',
-      fallbackTone: '#EFE0CB'
-    },
-    {
-      sku: 'WP-309',
-      name: 'Crimson Fan Relief Acoustic',
-      category: 'wallpaper',
-      style: '3D/Mural',
-      dimensions: '0.70m × 10.0m Roll (75 sq.ft)',
-      price: 5600,
-      unitLabel: 'roll',
-      image: 'assets/wallpaper/download (9).jpeg',
-      fallbackTone: '#6E352C'
-    },
-    {
-      sku: 'WP-412',
-      name: 'Kolam Heritage Lattice',
-      category: 'wallpaper',
-      style: 'Geometric',
-      dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
-      price: 3800,
-      unitLabel: 'roll',
-      image: 'assets/wallpaper/download (6).jpeg',
-      fallbackTone: '#F5E5D1'
-    },
-    {
-      sku: 'WP-425',
-      name: 'Jaipur Block Motif Linen',
-      category: 'wallpaper',
-      style: 'Floral',
-      dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
-      price: 3650,
-      unitLabel: 'roll',
-      image: 'assets/wallpaper/download (5).jpeg',
-      fallbackTone: '#D57A86'
-    },
-    {
-      sku: 'WP-501',
-      name: 'Carrara Petal Mosaic Vinyl',
-      category: 'wallpaper',
-      style: '3D/Mural',
-      dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
-      price: 4400,
-      unitLabel: 'roll',
-      image: 'assets/wallpaper/download (7).jpeg',
-      fallbackTone: '#FBF3E8'
-    },
-    {
-      sku: 'LM-602',
-      name: 'Calacatta Oro Bookmatch HPL',
-      category: 'laminate',
-      style: 'Marble',
-      dimensions: '8 × 4 ft Sheet (1.0mm)',
-      price: 2650,
-      unitLabel: 'sheet',
-      image: 'assets/lamination/download (12).jpeg',
-      fallbackTone: '#F5E5D1'
-    },
-    {
-      sku: 'LM-615',
-      name: 'Smoked Walnut Herringbone',
-      category: 'laminate',
-      style: 'Woodgrain',
-      dimensions: '8 × 4 ft Sheet (1.0mm)',
-      price: 2350,
-      unitLabel: 'sheet',
-      image: 'assets/lamination/download (10).jpeg',
-      fallbackTone: '#6E352C'
-    },
-    {
-      sku: 'LM-704',
-      name: 'Nori Zero-Fingerprint Matte',
-      category: 'laminate',
-      style: 'Matte',
-      dimensions: '8 × 4 ft Sheet (1.0mm)',
-      price: 2100,
-      unitLabel: 'sheet',
-      image: 'assets/lamination/Nori Matt White Metro Tiles _ Quorn Stone.jpeg',
-      fallbackTone: '#FBF3E8'
-    },
-    {
-      sku: 'LM-719',
-      name: 'Aegean Glaze High-Gloss Acrylic',
-      category: 'laminate',
-      style: 'High-Gloss Acrylic',
-      dimensions: '8 × 4 ft Sheet (1.5mm)',
-      price: 3900,
-      unitLabel: 'sheet',
-      image: 'assets/lamination/download (14).jpeg',
-      fallbackTone: '#D57A86'
-    },
-    {
-      sku: 'LM-808',
-      name: 'Venetian Terrazzo Flecks',
-      category: 'laminate',
-      style: 'Marble',
-      dimensions: '8 × 4 ft Sheet (1.0mm)',
-      price: 2450,
-      unitLabel: 'sheet',
-      image: 'assets/lamination/download (13).jpeg',
-      fallbackTone: '#EFE0CB'
-    },
-    {
-      sku: 'LM-821',
-      name: 'Sage Fluted Timber Laminate',
-      category: 'laminate',
-      style: 'Woodgrain',
-      dimensions: '8 × 4 ft Sheet (1.2mm)',
-      price: 2800,
-      unitLabel: 'sheet',
-      image: 'assets/lamination/Green Abstract Geometric Waves Wallpaper R9320.jpeg',
-      fallbackTone: '#E8D4BC'
-    }
-  ];
+  
+const CATALOG_ITEMS = [
+  // WALLPAPERS
+  {
+    sku: 'WP-104',
+    name: 'Kyoto Reed Embossed Weave',
+    category: 'wallpaper',
+    style: 'Textured',
+    dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
+    price: 3450,
+    unitLabel: 'roll',
+    image: 'assets/wallpaper/Kyoto Reed Embossed Weave.jpeg',
+    fallbackTone: '#E8D4BC'
+  },
+  {
+    sku: 'WP-218',
+    name: 'Olive Grove Botanical Mural',
+    category: 'wallpaper',
+    style: 'Floral',
+    dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
+    price: 4200,
+    unitLabel: 'roll',
+    image: 'assets/wallpaper/Olive Grove Botanical Mural.jpeg',
+    fallbackTone: '#EFE0CB'
+  },
+  {
+    sku: 'WP-309',
+    name: 'Crimson Fan Relief Acoustic',
+    category: 'wallpaper',
+    style: '3D/Mural',
+    dimensions: '0.70m × 10.0m Roll (75 sq.ft)',
+    price: 5600,
+    unitLabel: 'roll',
+    image: 'assets/wallpaper/Crimson Fan Relief Acoustic.jpeg',
+    fallbackTone: '#6E352C'
+  },
+  {
+    sku: 'WP-412',
+    name: 'Kolam Heritage Lattice',
+    category: 'wallpaper',
+    style: 'Geometric',
+    dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
+    price: 3800,
+    unitLabel: 'roll',
+    image: 'assets/wallpaper/Kolam Heritage Lattice.jpeg',
+    fallbackTone: '#F5E5D1'
+  },
+  {
+    sku: 'WP-425',
+    name: 'Jaipur Block Motif Linen',
+    category: 'wallpaper',
+    style: 'Floral',
+    dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
+    price: 3650,
+    unitLabel: 'roll',
+    image: 'assets/wallpaper/Jaipur Block Motif Linen.jpeg',
+    fallbackTone: '#D57A86'
+  },
+  {
+    sku: 'WP-501',
+    name: 'Carrara Petal Mosaic Vinyl',
+    category: 'wallpaper',
+    style: '3D/Mural',
+    dimensions: '0.53m × 10.05m Roll (57 sq.ft)',
+    price: 4400,
+    unitLabel: 'roll',
+    image: 'assets/wallpaper/Carrara Petal Mosaic Vinyl.jpeg',
+    fallbackTone: '#FBF3E8'
+  },
+
+  // LAMINATIONS
+  {
+    sku: 'LM-602',
+    name: 'Calacatta Oro Bookmatch HPL',
+    category: 'laminate',
+    style: 'Marble',
+    dimensions: '8 × 4 ft Sheet (1.0mm)',
+    price: 2650,
+    unitLabel: 'sheet',
+    image: 'assets/lamination/white_laminate.jpeg',
+    fallbackTone: '#F5E5D1'
+  },
+  {
+    sku: 'LM-615',
+    name: 'Smoked Walnut Herringbone',
+    category: 'laminate',
+    style: 'Woodgrain',
+    dimensions: '8 × 4 ft Sheet (1.0mm)',
+    price: 2350,
+    unitLabel: 'sheet',
+    image: 'assets/lamination/wooden_laminate.jpeg',
+    fallbackTone: '#6E352C'
+  },
+  {
+    sku: 'LM-704',
+    name: 'Nori Zero-Fingerprint Matte',
+    category: 'laminate',
+    style: 'Matte',
+    dimensions: '8 × 4 ft Sheet (1.0mm)',
+    price: 2100,
+    unitLabel: 'sheet',
+    image: 'assets/lamination/metro_white_laminate.jpeg',
+    fallbackTone: '#FBF3E8'
+  },
+  {
+    sku: 'LM-719',
+    name: 'Aegean Glaze High-Gloss Acrylic',
+    category: 'laminate',
+    style: 'High-Gloss Acrylic',
+    dimensions: '8 × 4 ft Sheet (1.5mm)',
+    price: 3900,
+    unitLabel: 'sheet',
+    image: 'assets/lamination/blue_laminate.jpeg',
+    fallbackTone: '#D57A86'
+  },
+  {
+    sku: 'LM-808',
+    name: 'Venetian Terrazzo Flecks',
+    category: 'laminate',
+    style: 'Marble',
+    dimensions: '8 × 4 ft Sheet (1.0mm)',
+    price: 2450,
+    unitLabel: 'sheet',
+    image: 'assets/lamination/flower_laminate.jpeg',
+    fallbackTone: '#EFE0CB'
+  },
+  {
+    sku: 'LM-821',
+    name: 'Sage Fluted Timber Laminate',
+    category: 'laminate',
+    style: 'Woodgrain',
+    dimensions: '8 × 4 ft Sheet (1.2mm)',
+    price: 2800,
+    unitLabel: 'sheet',
+    image: 'assets/lamination/green_laminate.jpeg',
+    fallbackTone: '#E8D4BC'
+  }
+];
+
 
   const SUBCATEGORIES = {
     all: ['All Finishes', 'Textured', '3D/Mural', 'Geometric', 'Floral', 'Matte', 'High-Gloss Acrylic', 'Woodgrain', 'Marble'],
