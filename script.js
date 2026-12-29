@@ -263,12 +263,48 @@ const CATALOG_ITEMS = [
     const topNav = document.getElementById('topNav');
 
     // Sticky header subtle glass elevation on scroll
-    const updateNavScroll = () => {
-      if (!topNav) return;
-      topNav.classList.toggle('is-scrolled', window.scrollY > 18);
-    };
-    window.addEventListener('scroll', updateNavScroll, { passive: true });
-    updateNavScroll();
+     // Auto-hide navigation on scroll down,
+// show immediately on scroll up.
+
+let lastScrollY = window.scrollY;
+let ticking = false;
+
+const updateNavScroll = () => {
+  if (!topNav) return;
+
+  const currentScrollY = window.scrollY;
+  const scrollDifference = currentScrollY - lastScrollY;
+
+  // Maintain existing glass navbar effect
+  topNav.classList.toggle('is-scrolled', currentScrollY > 18);
+
+  // Always show navbar near the top
+  if (currentScrollY < 80) {
+    topNav.classList.remove('nav-hidden');
+  }
+
+  // Scrolling down: hide navbar
+  else if (scrollDifference > 5) {
+    topNav.classList.add('nav-hidden');
+  }
+
+  // Scrolling up: show navbar immediately
+  else if (scrollDifference < -5) {
+    topNav.classList.remove('nav-hidden');
+  }
+
+  lastScrollY = currentScrollY;
+  ticking = false;
+};
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(updateNavScroll);
+    ticking = true;
+  }
+}, { passive: true });
+
+updateNavScroll();
 
     // IntersectionObserver for smooth section & showcase reveals
     const revealEls = document.querySelectorAll('.reveal-on-scroll');

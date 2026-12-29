@@ -288,6 +288,17 @@ a {
   background: rgba(251, 243, 232, 0.97);
 }
 
+/* Hide navbar while scrolling down */
+.top-nav.nav-hidden {
+  transform: translate(-50%, calc(-100% - 25px));
+  pointer-events: none;
+}
+
+/* Show navbar while scrolling up */
+.top-nav:not(.nav-hidden) {
+  transform: translate(-50%, 0);
+}
+
 .top-nav-inner {
   height: 100%;
   padding-inline: 18px;
@@ -407,9 +418,11 @@ a {
   align-items: center;
   justify-content: center;
   transition:
-    background-color 0.22s var(--ease-fluid),
-    border-color 0.22s var(--ease-fluid),
-    transform 0.22s var(--ease-fluid);
+   top 0.28s var(--ease-fluid),
+   width 0.28s var(--ease-fluid),
+   background-color 0.28s var(--ease-fluid),
+   box-shadow 0.28s var(--ease-fluid),
+   transform 0.35s ease-in-out;
 }
 
 .nav-icon-btn:hover {
