@@ -279,7 +279,8 @@ a {
     top 0.28s var(--ease-fluid),
     width 0.28s var(--ease-fluid),
     background-color 0.28s var(--ease-fluid),
-    box-shadow 0.28s var(--ease-fluid);
+    box-shadow 0.28s var(--ease-fluid),
+    transform 1s ease-in-out;
 }
 
 .top-nav.is-scrolled {
